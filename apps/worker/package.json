@@ -1,0 +1,23 @@
+{
+  "name": "@circle-monitor/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --import tsx src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "echo 'lint skipped for worker'",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@circle-monitor/analytics": "workspace:*",
+    "@circle-monitor/db": "workspace:*",
+    "@circle-monitor/parsers": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.4",
+    "vitest": "^3.2.4",
+    "@types/node": "^24.3.0"
+  }
+}

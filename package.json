@@ -1,0 +1,27 @@
+{
+  "name": "circle-monitor",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.15.1",
+  "scripts": {
+    "dev:web": "./scripts/run-with-env.sh pnpm --filter @circle-monitor/web dev",
+    "dev:worker": "./scripts/run-with-env.sh pnpm --filter @circle-monitor/worker dev",
+    "db:check": "./scripts/run-with-env.sh ./scripts/check-db.sh",
+    "db:push": "./scripts/run-with-env.sh pnpm --filter @circle-monitor/db db:push",
+    "ingest:all": "./scripts/run-with-env.sh pnpm --filter @circle-monitor/worker dev",
+    "ingest:contracts": "./scripts/run-with-env.sh pnpm --filter @circle-monitor/worker dev -- --job=contract_registry_sync",
+    "ingest:supply": "./scripts/run-with-env.sh pnpm --filter @circle-monitor/worker dev -- --job=daily_supply_sync",
+    "ingest:chains": "./scripts/run-with-env.sh pnpm --filter @circle-monitor/worker dev -- --job=daily_chain_metrics_sync",
+    "ingest:company": "./scripts/run-with-env.sh pnpm --filter @circle-monitor/worker dev -- --job=quarterly_company_sync",
+    "ingest:derived": "./scripts/run-with-env.sh pnpm --filter @circle-monitor/worker dev -- --job=daily_derived_metrics_compute",
+    "probe:sources": "./scripts/run-with-env.sh pnpm --filter @circle-monitor/worker exec tsx src/tools/probe-sources.ts",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.6",
+    "typescript": "^5.9.2"
+  }
+}

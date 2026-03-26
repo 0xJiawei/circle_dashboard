@@ -1,0 +1,51 @@
+name: Circle Monitor Ingestion
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 2 * * *"
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install deps
+        run: pnpm install --frozen-lockfile
+
+      - name: Push DB schema
+        run: pnpm --filter @circle-monitor/db db:push
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_SSL: ${{ secrets.DATABASE_SSL }}
+          POSTGRES_MAX_CONNECTIONS: "5"
+
+      - name: Run ingestion jobs
+        run: pnpm --filter @circle-monitor/worker dev
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_SSL: ${{ secrets.DATABASE_SSL }}
+          POSTGRES_MAX_CONNECTIONS: "5"
+          PARSER_TIMEOUT_MS: "20000"
+          FETCH_USER_AGENT: "CircleMonitorBot/0.1"
+          CIRCLE_SUPPLY_URL: "https://www.circle.com/transparency"
+          CIRCLE_CONTRACT_REGISTRY_URL: "https://developers.circle.com/stablecoins/usdc-contract-addresses"
+          CIRCLE_IR_URL: "https://www.circle.com/en/investors"
+          RWA_STABLECOINS_URL: "https://app.rwa.xyz/stablecoins"
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          DUNE_API_KEY: ${{ secrets.DUNE_API_KEY }}
+          DUNE_USDC_CHAIN_METRICS_QUERY_ID: ${{ secrets.DUNE_USDC_CHAIN_METRICS_QUERY_ID }}

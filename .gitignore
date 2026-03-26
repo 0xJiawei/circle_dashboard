@@ -1,0 +1,13 @@
+node_modules
+.pnpm-store
+.next
+.turbo
+.codex
+dist
+coverage
+.env
+.env.local
+.DS_Store
+*.log
+*.tsbuildinfo
+tmp
